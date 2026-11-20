@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% block title %}Register{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6 col-lg-5">
+    <div class="card shadow">
+      <div class="card-body p-4">
+        <h3 class="card-title text-center mb-4">
+          <i class="bi bi-person-plus-fill text-primary me-2"></i>Create Account
+        </h3>
+        <form method="POST" action="{{ url_for('auth.register') }}" novalidate>
+          {{ form.hidden_tag() }}
+
+          <div class="mb-3">
+            {{ form.username.label(class="form-label fw-semibold") }}
+            {{ form.username(class="form-control" + (" is-invalid" if form.username.errors else ""),
+               placeholder="3–64 chars, letters/numbers/_/-",
+               autocomplete="username", maxlength="64") }}
+            {% for e in form.username.errors %}
+              <div class="invalid-feedback">{{ e }}</div>
+            {% endfor %}
+          </div>
+
+          <div class="mb-3">
+            {{ form.email.label(class="form-label fw-semibold") }}
+            {{ form.email(class="form-control" + (" is-invalid" if form.email.errors else ""),
+               placeholder="you@example.com",
+               autocomplete="email", maxlength="254") }}
+            {% for e in form.email.errors %}
+              <div class="invalid-feedback">{{ e }}</div>
+            {% endfor %}
+          </div>
+
+          <div class="mb-3">
+            {{ form.password.label(class="form-label fw-semibold") }}
+            <div class="input-group">
+              {{ form.password(class="form-control" + (" is-invalid" if form.password.errors else ""),
+                 id="password", placeholder="Min. 12 characters",
+                 autocomplete="new-password") }}
+              <button class="btn btn-outline-secondary" type="button"
+                      onclick="togglePw('password')">
+                <i class="bi bi-eye" id="password-icon"></i>
+              </button>
+              {% for e in form.password.errors %}
+                <div class="invalid-feedback">{{ e }}</div>
+              {% endfor %}
+            </div>
+            <!-- Password strength bar -->
+            <div class="progress mt-2" style="height:5px">
+              <div class="progress-bar" id="pw-strength" role="progressbar"></div>
+            </div>
+            <small class="text-muted">Must include uppercase, lowercase, digit, and special character.</small>
+          </div>
+
+          <div class="mb-4">
+            {{ form.confirm_password.label(class="form-label fw-semibold") }}
+            <div class="input-group">
+              {{ form.confirm_password(class="form-control" + (" is-invalid" if form.confirm_password.errors else ""),
+                 id="confirm_password", placeholder="Repeat password",
+                 autocomplete="new-password") }}
+              <button class="btn btn-outline-secondary" type="button"
+                      onclick="togglePw('confirm_password')">
+                <i class="bi bi-eye" id="confirm_password-icon"></i>
+              </button>
+              {% for e in form.confirm_password.errors %}
+                <div class="invalid-feedback">{{ e }}</div>
+              {% endfor %}
+            </div>
+          </div>
+
+          {{ form.submit(class="btn btn-primary w-100") }}
+        </form>
+
+        <hr>
+        <p class="text-center mb-0 small">
+          Already have an account?
+          <a href="{{ url_for('auth.login') }}">Sign in</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block extra_js %}
+<script>
+  function togglePw(id) {
+    const f = document.getElementById(id);
+    const icon = document.getElementById(id + '-icon');
+    if (f.type === 'password') { f.type = 'text'; icon.classList.replace('bi-eye','bi-eye-slash'); }
+    else { f.type = 'password'; icon.classList.replace('bi-eye-slash','bi-eye'); }
+  }
+  // Simple strength meter
+  document.getElementById('password').addEventListener('input', function() {
+    const v = this.value, bar = document.getElementById('pw-strength');
+    let score = 0;
+    if (v.length >= 12) score++;
+    if (/[A-Z]/.test(v)) score++;
+    if (/[a-z]/.test(v)) score++;
+    if (/\d/.test(v)) score++;
+    if (/[^A-Za-z0-9]/.test(v)) score++;
+    const pct = score * 20;
+    bar.style.width = pct + '%';
+    bar.className = 'progress-bar ' + (['','bg-danger','bg-warning','bg-info','bg-primary','bg-success'][score]);
+  });
+</script>
+{% endblock %}

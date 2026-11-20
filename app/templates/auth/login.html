@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Sign In{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-5 col-lg-4">
+    <div class="card shadow">
+      <div class="card-body p-4">
+        <h3 class="card-title text-center mb-4">
+          <i class="bi bi-box-arrow-in-right text-primary me-2"></i>Sign In
+        </h3>
+        <form method="POST" action="{{ url_for('auth.login') }}" novalidate>
+          {{ form.hidden_tag() }}
+
+          <div class="mb-3">
+            {{ form.username.label(class="form-label fw-semibold") }}
+            {{ form.username(class="form-control" + (" is-invalid" if form.username.errors else ""),
+               autocomplete="username", autofocus=true, maxlength="64") }}
+            {% for e in form.username.errors %}
+              <div class="invalid-feedback">{{ e }}</div>
+            {% endfor %}
+          </div>
+
+          <div class="mb-3">
+            {{ form.password.label(class="form-label fw-semibold") }}
+            <div class="input-group">
+              {{ form.password(class="form-control" + (" is-invalid" if form.password.errors else ""),
+                 id="login-pw", autocomplete="current-password") }}
+              <button class="btn btn-outline-secondary" type="button"
+                      onclick="togglePw()">
+                <i class="bi bi-eye" id="pw-icon"></i>
+              </button>
+              {% for e in form.password.errors %}
+                <div class="invalid-feedback">{{ e }}</div>
+              {% endfor %}
+            </div>
+          </div>
+
+          <div class="mb-4 form-check">
+            {{ form.remember_me(class="form-check-input") }}
+            {{ form.remember_me.label(class="form-check-label") }}
+          </div>
+
+          {{ form.submit(class="btn btn-primary w-100") }}
+        </form>
+        <hr>
+        <p class="text-center mb-0 small">
+          No account yet?
+          <a href="{{ url_for('auth.register') }}">Register here</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block extra_js %}
+<script>
+  function togglePw() {
+    const f = document.getElementById('login-pw');
+    const i = document.getElementById('pw-icon');
+    if (f.type === 'password') { f.type = 'text'; i.classList.replace('bi-eye','bi-eye-slash'); }
+    else { f.type = 'password'; i.classList.replace('bi-eye-slash','bi-eye'); }
+  }
+</script>
+{% endblock %}

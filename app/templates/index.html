@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+{% block content %}
+<div class="row align-items-center min-vh-75 py-5">
+  <div class="col-lg-6">
+    <h1 class="display-4 fw-bold mb-3">
+      <i class="bi bi-shield-lock-fill text-primary me-3"></i>SecureVault
+    </h1>
+    <p class="lead text-muted mb-4">
+      A secure, role-based document management system designed with
+      security-first principles. Store, manage, and share documents
+      with confidence.
+    </p>
+    <div class="d-flex gap-3 flex-wrap">
+      <a href="{{ url_for('auth.register') }}" class="btn btn-primary btn-lg">
+        <i class="bi bi-person-plus me-2"></i>Get Started
+      </a>
+      <a href="{{ url_for('auth.login') }}" class="btn btn-outline-secondary btn-lg">
+        <i class="bi bi-box-arrow-in-right me-2"></i>Sign In
+      </a>
+    </div>
+  </div>
+  <div class="col-lg-6 mt-5 mt-lg-0">
+    <div class="row g-3">
+      {% set features = [
+        ("shield-check", "primary", "SQL Injection Protection", "All database queries use parameterized statements via SQLAlchemy ORM."),
+        ("lock", "success", "CSRF Protection", "Flask-WTF provides token-based CSRF protection on every form."),
+        ("incognito", "warning", "XSS Prevention", "Output is auto-escaped; bleach sanitises user inputs."),
+        ("person-badge", "info", "Role-Based Access", "Separate Admin and User dashboards with strict authorization checks."),
+        ("fire", "danger", "Brute-Force Defense", "Flask-Limiter + account lockout stops automated attacks."),
+        ("file-earmark-lock", "secondary", "Secure File Storage", "Files stored with UUID names; magic-byte validation on upload."),
+      ] %}
+      {% for icon, color, title, desc in features %}
+      <div class="col-6">
+        <div class="card h-100 border-0 shadow-sm">
+          <div class="card-body p-3">
+            <div class="text-{{ color }} mb-2 fs-4"><i class="bi bi-{{ icon }}"></i></div>
+            <h6 class="card-title fw-semibold mb-1">{{ title }}</h6>
+            <p class="card-text small text-muted mb-0">{{ desc }}</p>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

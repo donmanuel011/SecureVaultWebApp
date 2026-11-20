@@ -1,0 +1,30 @@
+/* SecureVault – Custom Styles */
+:root {
+  --sv-primary: #0d6efd;
+  --sv-bg: #f8f9fa;
+}
+body {
+  background-color: var(--sv-bg);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+main { flex: 1; }
+.navbar-brand { letter-spacing: 0.5px; }
+.card {
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.1) !important;
+}
+.table-hover tbody tr:hover {
+  background-color: rgba(13, 110, 253, 0.05);
+}
+.min-vh-75 { min-height: 75vh; }
+code { font-size: 0.8em; }
+.progress-bar { transition: width 0.3s ease, background-color 0.3s ease; }
+footer { font-size: 0.85rem; }
+@media (max-width: 768px) {
+  .text-truncate { max-width: 100px !important; }
+}
