@@ -37,6 +37,11 @@
     <div class="collapse navbar-collapse" id="navbarMain">
       <ul class="navbar-nav ms-auto align-items-lg-center">
         {% if current_user.is_authenticated %}
+          <li class="nav-item">
+            <a class="nav-link" href="{{ url_for('user.dashboard') }}">
+              <i class="bi bi-folder2-open me-1"></i>My Documents
+            </a>
+          </li>
           {% if current_user.is_admin %}
             <li class="nav-item">
               <a class="nav-link" href="{{ url_for('admin.dashboard') }}">
@@ -56,12 +61,6 @@
             <li class="nav-item">
               <a class="nav-link" href="{{ url_for('admin.audit_logs') }}">
                 <i class="bi bi-journal-text me-1"></i>Audit Logs
-              </a>
-            </li>
-          {% else %}
-            <li class="nav-item">
-              <a class="nav-link" href="{{ url_for('user.dashboard') }}">
-                <i class="bi bi-house me-1"></i>My Dashboard
               </a>
             </li>
           {% endif %}

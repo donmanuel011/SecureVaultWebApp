@@ -21,7 +21,7 @@ from app.extensions import db
 from app.models.user import User, Role
 from app.models.document import Document
 from app.models.audit import AuditLog, log_event
-from app.forms.document import DocumentDeleteForm
+from app.forms.document import DocumentDeleteForm, DocumentUploadForm
 
 admin_bp = Blueprint("admin", __name__, url_prefix="/admin")
 
@@ -150,8 +150,9 @@ def documents():
                 .order_by(Document.uploaded_at.desc())
                 .all())
     delete_form = DocumentDeleteForm()
+    upload_form = DocumentUploadForm()
     return render_template("admin/documents.html", documents=all_docs,
-                           delete_form=delete_form)
+                           delete_form=delete_form, upload_form=upload_form)
 
 
 @admin_bp.route("/documents/<doc_uuid>/delete", methods=["POST"])

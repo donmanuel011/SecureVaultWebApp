@@ -62,13 +62,16 @@ def dashboard():
 
 @user_bp.route("/upload", methods=["POST"])
 @login_required
-@limiter.limit("20 per hour")
+@limiter.limit("50 per hour")
 def upload():
     form = DocumentUploadForm()
     if not form.validate_on_submit():
-        for field, errors in form.errors.items():
-            for error in errors:
-                flash(error, "danger")
+        if form.errors:
+            for field, errors in form.errors.items():
+                for error in errors:
+                    flash(f"{error}", "danger")
+        else:
+            flash("Invalid upload request. Please select a valid file to upload.", "danger")
         return redirect(url_for("user.dashboard"))
 
     file = form.file.data

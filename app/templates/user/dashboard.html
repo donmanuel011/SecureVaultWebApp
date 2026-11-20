@@ -49,6 +49,41 @@
   </div>
 </div>
 
+<!-- ── Quick Upload Card (Direct on Page) ─────────────────────────────────── -->
+<div class="card shadow-sm mb-4 border-0 border-top border-4 border-primary">
+  <div class="card-body p-4">
+    <h5 class="card-title fw-bold text-primary mb-3">
+      <i class="bi bi-cloud-arrow-up-fill me-2"></i>Upload Document
+    </h5>
+    <form method="POST" action="{{ url_for('user.upload') }}" enctype="multipart/form-data">
+      {{ upload_form.hidden_tag() }}
+      <div class="row g-3 align-items-start">
+        <div class="col-lg-5">
+          {{ upload_form.file.label(class="form-label fw-semibold") }}
+          {{ upload_form.file(class="form-control" + (" is-invalid" if upload_form.file.errors else ""),
+             accept=".pdf,.txt,.doc,.docx,.xls,.xlsx,.png,.jpg,.jpeg,.gif,.csv") }}
+          <div class="form-text small text-muted">
+            PDF, TXT, DOC, DOCX, XLS, XLSX, PNG, JPG, GIF, CSV (Max 10 MB)
+          </div>
+          {% for e in upload_form.file.errors %}
+            <div class="invalid-feedback d-block">{{ e }}</div>
+          {% endfor %}
+        </div>
+        <div class="col-lg-5">
+          {{ upload_form.description.label(class="form-label fw-semibold") }}
+          {{ upload_form.description(class="form-control", maxlength="500",
+             placeholder="Optional document description") }}
+          <div class="form-text small text-muted">Brief note or description about this file</div>
+        </div>
+        <div class="col-lg-2 d-flex flex-column justify-content-end" style="height: 100%;">
+          <label class="form-label d-none d-lg-block">&nbsp;</label>
+          {{ upload_form.submit(class="btn btn-primary w-100 fw-semibold") }}
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
 <!-- Document List -->
 {% if documents %}
 <div class="card shadow-sm">
