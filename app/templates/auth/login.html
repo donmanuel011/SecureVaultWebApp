@@ -1,9 +1,10 @@
 {% extends "base.html" %}
 {% block title %}Sign In{% endblock %}
 {% block content %}
-<div class="row justify-content-center">
+<div class="row justify-content-center py-4">
   <div class="col-md-5 col-lg-4">
-    <div class="card shadow">
+    <div class="card sv-hud-card shadow">
+      <span class="sv-hud-brackets" aria-hidden="true"></span>
       <div class="card-body p-4">
         <h3 class="card-title text-center mb-4">
           <i class="bi bi-box-arrow-in-right text-primary me-2"></i>Sign In
@@ -25,9 +26,10 @@
             <div class="input-group">
               {{ form.password(class="form-control" + (" is-invalid" if form.password.errors else ""),
                  id="login-pw", autocomplete="current-password") }}
-              <button class="btn btn-outline-secondary" type="button"
-                      onclick="togglePw()" aria-label="Toggle password visibility">
-                <i class="bi bi-eye" id="pw-icon"></i>
+              <button class="btn btn-outline-secondary sv-pw-toggle" type="button"
+                      data-pw-target="login-pw"
+                      aria-label="Show password" aria-pressed="false">
+                <i class="bi bi-eye" aria-hidden="true"></i>
               </button>
               {% for e in form.password.errors %}
                 <div class="invalid-feedback">{{ e }}</div>
@@ -51,14 +53,4 @@
     </div>
   </div>
 </div>
-{% endblock %}
-{% block extra_js %}
-<script>
-  function togglePw() {
-    const f = document.getElementById('login-pw');
-    const i = document.getElementById('pw-icon');
-    if (f.type === 'password') { f.type = 'text'; i.classList.replace('bi-eye','bi-eye-slash'); }
-    else { f.type = 'password'; i.classList.replace('bi-eye-slash','bi-eye'); }
-  }
-</script>
 {% endblock %}

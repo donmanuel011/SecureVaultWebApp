@@ -31,7 +31,7 @@
           </td>
           <td>
             {% if user.is_locked() %}
-              <span class="badge bg-warning text-dark">Locked</span>
+              <span class="badge bg-warning">Locked</span>
             {% elif user.is_active %}
               <span class="badge bg-success">Active</span>
             {% else %}
@@ -52,8 +52,9 @@
                     class="d-inline">
                 <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                 <button type="submit"
-                        class="btn btn-sm {{ 'btn-outline-success' if not user.is_active else 'btn-outline-warning' }} me-1"
-                        title="{{ 'Enable' if not user.is_active else 'Disable' }}">
+                        class="btn btn-sm {{ 'btn-outline-success' if not user.is_active else 'btn-outline-warning' }} sv-action-btn me-1"
+                        title="{{ 'Enable' if not user.is_active else 'Disable' }}"
+                        data-tooltip="{{ 'Enable' if not user.is_active else 'Disable' }}">
                   <i class="bi bi-{{ 'check-circle' if not user.is_active else 'slash-circle' }}"></i>
                 </button>
               </form>
@@ -63,16 +64,19 @@
                     class="d-inline">
                 <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                 <button type="submit"
-                        class="btn btn-sm btn-outline-info me-1"
-                        title="{{ 'Demote to User' if user.is_admin else 'Promote to Admin' }}">
+                        class="btn btn-sm btn-outline-info sv-action-btn me-1"
+                        title="{{ 'Demote to User' if user.is_admin else 'Promote to Admin' }}"
+                        data-tooltip="{{ 'Demote to User' if user.is_admin else 'Promote to Admin' }}">
                   <i class="bi bi-arrow-{{ 'down-circle' if user.is_admin else 'up-circle' }}"></i>
                 </button>
               </form>
               <!-- Delete -->
-              <button type="button" class="btn btn-sm btn-outline-danger"
+              <button type="button" class="btn btn-sm btn-outline-danger sv-action-btn"
                       data-bs-toggle="modal" data-bs-target="#delUserModal"
                       data-user-id="{{ user.id }}"
-                      data-user-name="{{ user.username }}">
+                      data-user-name="{{ user.username }}"
+                      title="Delete User"
+                      data-tooltip="Delete User">
                 <i class="bi bi-person-x"></i>
               </button>
             {% else %}

@@ -1,0 +1,118 @@
+/* ==========================================================================
+   SecureVault – Design Tokens
+   Palette: Midnight Navy and Cream (#010736, #0D1C42, #22396F, #FCF1D0)
+   ========================================================================== */
+
+:root {
+  /* ── Core Palette ────────────────────────────────────────────────────────── */
+  --mn-navy-deep:      #010736; /* rgb(1, 7, 54)    - Deepest navy canvas */
+  --mn-navy-dark:      #0D1C42; /* rgb(13, 28, 66)  - Glass card / panel base */
+  --mn-blue-mid:       #22396F; /* rgb(34, 57, 111) - Mid blue borders / hover */
+  --mn-cream:          #FCF1D0; /* rgb(252, 241, 208) - Cream text & primary CTA */
+
+  /* ── Alpha & Contrast Tokens (WCAG AA Compliant) ─────────────────────────── */
+  --mn-cream-90:       rgba(252, 241, 208, 0.90);
+  --mn-cream-75:       rgba(252, 241, 208, 0.75); /* Secondary text */
+  --mn-cream-50:       rgba(252, 241, 208, 0.50); /* Muted hints & placeholders */
+  --mn-cream-22:       rgba(252, 241, 208, 0.22);
+  --mn-cream-14:       rgba(252, 241, 208, 0.14); /* Glass border */
+  --mn-cream-10:       rgba(252, 241, 208, 0.10); /* Hairline dividers */
+  --mn-cream-08:       rgba(252, 241, 208, 0.08); /* Top inset highlight */
+  --mn-cream-03:       rgba(252, 241, 208, 0.03); /* Subtle zebra striping */
+
+  --mn-blue-mid-25:    rgba(34, 57, 111, 0.25);
+  --mn-blue-mid-35:    rgba(34, 57, 111, 0.35);
+  --mn-blue-mid-55:    rgba(34, 57, 111, 0.55);
+  --mn-blue-mid-80:    rgba(34, 57, 111, 0.80);
+
+  /* ── Glassmorphism Surface Tokens ────────────────────────────────────────── */
+  --sv-glass-bg:          rgba(13, 28, 66, 0.64);
+  --sv-glass-bg-elevated: rgba(13, 28, 66, 0.76);
+  --sv-glass-bg-solid:    rgba(13, 28, 66, 0.94); /* No backdrop-filter fallback */
+  --sv-glass-bg-inset:    rgba(1, 7, 54, 0.68);   /* Form input inset fill */
+  --sv-glass-blur:        14px;
+  --sv-glass-blur-heavy:  18px;
+  --sv-glass-border:      1px solid var(--mn-cream-14);
+  --sv-glass-highlight:   inset 0 1px 0 var(--mn-cream-08);
+
+  /* ── Gradients (Strictly #010736, #0D1C42, #22396F) ──────────────────────── */
+  --sv-gradient-canvas:   radial-gradient(ellipse 90% 70% at 50% -10%, #0D1C42 0%, #010736 78%);
+  --sv-gradient-surface:  linear-gradient(165deg, rgba(13, 28, 66, 0.75) 0%, rgba(1, 7, 54, 0.68) 100%);
+  --sv-gradient-raised:   linear-gradient(145deg, rgba(13, 28, 66, 0.85) 0%, rgba(34, 57, 111, 0.65) 100%);
+
+  /* ── Status Colors (Muted & Readable on Dark Navy) ───────────────────────── */
+  --mn-success:           #4ADE80;
+  --mn-success-bg:        rgba(74, 222, 128, 0.14);
+  --mn-success-border:    rgba(74, 222, 128, 0.36);
+  --mn-success-glow:      0 0 12px rgba(74, 222, 128, 0.25);
+
+  --mn-warning:           #FBBF24;
+  --mn-warning-bg:        rgba(251, 191, 36, 0.14);
+  --mn-warning-border:    rgba(251, 191, 36, 0.36);
+  --mn-warning-glow:      0 0 12px rgba(251, 191, 36, 0.25);
+
+  --mn-danger:            #F87171;
+  --mn-danger-bg:         rgba(248, 113, 113, 0.14);
+  --mn-danger-border:     rgba(248, 113, 113, 0.38);
+  --mn-danger-glow:       0 0 12px rgba(248, 113, 113, 0.28);
+
+  --mn-info:              #60A5FA;
+  --mn-info-bg:           rgba(96, 165, 250, 0.14);
+  --mn-info-border:       rgba(96, 165, 250, 0.36);
+  --mn-info-glow:         0 0 12px rgba(96, 165, 250, 0.25);
+
+  /* ── Spacing Scale (4/8px Grid) & Radii ──────────────────────────────────── */
+  --sv-space-1:   4px;
+  --sv-space-2:   8px;
+  --sv-space-3:   12px;
+  --sv-space-4:   16px;
+  --sv-space-5:   24px;
+  --sv-space-6:   32px;
+
+  --sv-radius-sm:   6px;
+  --sv-radius-md:   10px;  /* Inputs & Buttons */
+  --sv-radius-lg:   15px;  /* Cards, Modals, Tables */
+  --sv-radius-full: 9999px;
+
+  /* ── Shadows, Glows & Focus ──────────────────────────────────────────────── */
+  --sv-shadow-card:  0 8px 30px rgba(1, 4, 28, 0.55);
+  --sv-shadow-lift:  0 14px 36px rgba(1, 4, 28, 0.78);
+  --sv-glow-cream:   0 0 18px rgba(252, 241, 208, 0.22);
+  --sv-glow-blue:    0 0 22px rgba(34, 57, 111, 0.48);
+  --sv-focus-ring:   0 0 0 3px rgba(252, 241, 208, 0.32);
+
+  /* ── Animated Background Controls ────────────────────────────────────────── */
+  --sv-bg-grid-size:       56px;
+  --sv-bg-grid-opacity:    0.30;
+  --sv-bg-pulse-color:     rgba(252, 241, 208, 0.68);
+  --sv-bg-pulse-blue:      rgba(96, 165, 250, 0.55);
+  --sv-bg-scan-duration:   10s;
+  --sv-bg-orb-duration:    28s;
+
+  /* ── Motion Timings & Easing ─────────────────────────────────────────────── */
+  --mn-duration-fast:   180ms;
+  --mn-duration-base:   250ms;
+  --mn-duration-slow:   420ms;
+  --mn-ease-out:        cubic-bezier(0.16, 1, 0.3, 1);
+  --mn-ease-in-out:     cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* ── Typography ──────────────────────────────────────────────────────────── */
+  --mn-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --mn-font-mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', Menlo, Monaco, Consolas, monospace;
+
+  /* ── Bootstrap 5.3 Variable Bridge ───────────────────────────────────────── */
+  --bs-body-bg:                    var(--mn-navy-deep);
+  --bs-body-color:                 var(--mn-cream);
+  --bs-body-color-rgb:             252, 241, 208;
+  --bs-primary:                    var(--mn-cream);
+  --bs-primary-rgb:                252, 241, 208;
+  --bs-primary-text-emphasis:      var(--mn-cream);
+  --bs-secondary:                  var(--mn-blue-mid);
+  --bs-secondary-rgb:              34, 57, 111;
+  --bs-tertiary-bg:                var(--mn-navy-dark);
+  --bs-card-bg:                    var(--sv-glass-bg);
+  --bs-card-border-color:          var(--mn-cream-14);
+  --bs-card-cap-bg:                transparent;
+  --bs-border-color:               var(--mn-cream-14);
+  --bs-border-color-translucent:   var(--mn-cream-10);
+}

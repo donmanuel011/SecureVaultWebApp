@@ -13,18 +13,22 @@
 <!-- Stats -->
 <div class="row g-3 mb-4">
   <div class="col-sm-4">
-    <div class="card bg-primary text-white shadow-sm">
+    <div class="card sv-stat-card sv-hud-card bg-primary text-white shadow-sm">
+      <span class="sv-hud-brackets" aria-hidden="true"></span>
+      <i class="bi bi-files sv-stat-watermark" aria-hidden="true"></i>
       <div class="card-body d-flex align-items-center gap-3">
         <i class="bi bi-files fs-2"></i>
         <div>
-          <div class="fs-4 fw-bold">{{ documents|length }}</div>
+          <div class="fs-4 fw-bold sv-stat-value">{{ documents|length }}</div>
           <div class="small text-muted">Total Documents</div>
         </div>
       </div>
     </div>
   </div>
   <div class="col-sm-4">
-    <div class="card bg-success text-white shadow-sm">
+    <div class="card sv-stat-card sv-hud-card bg-success text-white shadow-sm">
+      <span class="sv-hud-brackets" aria-hidden="true"></span>
+      <i class="bi bi-person-badge sv-stat-watermark" aria-hidden="true"></i>
       <div class="card-body d-flex align-items-center gap-3">
         <i class="bi bi-person-badge fs-2"></i>
         <div>
@@ -35,7 +39,9 @@
     </div>
   </div>
   <div class="col-sm-4">
-    <div class="card bg-info text-white shadow-sm">
+    <div class="card sv-stat-card sv-hud-card bg-info text-white shadow-sm">
+      <span class="sv-hud-brackets" aria-hidden="true"></span>
+      <i class="bi bi-clock-history sv-stat-watermark" aria-hidden="true"></i>
       <div class="card-body d-flex align-items-center gap-3">
         <i class="bi bi-clock-history fs-2"></i>
         <div>
@@ -50,7 +56,8 @@
 </div>
 
 <!-- ── Quick Upload Card (Direct on Page) ─────────────────────────────────── -->
-<div class="card shadow-sm mb-4 border-0 border-top border-4 border-primary">
+<div class="card sv-hud-card shadow-sm mb-4 border-0 border-top border-4 border-primary">
+  <span class="sv-hud-brackets" aria-hidden="true"></span>
   <div class="card-body p-4">
     <h5 class="card-title fw-bold text-primary mb-3">
       <i class="bi bi-cloud-arrow-up-fill me-2"></i>Upload Document
@@ -60,10 +67,12 @@
       <div class="row g-3 align-items-start">
         <div class="col-lg-5">
           {{ upload_form.file.label(class="form-label fw-semibold") }}
-          {{ upload_form.file(class="form-control" + (" is-invalid" if upload_form.file.errors else ""),
-             accept=".pdf,.txt,.doc,.docx,.xls,.xlsx,.png,.jpg,.jpeg,.gif,.csv") }}
-          <div class="form-text small text-muted">
-            PDF, TXT, DOC, DOCX, XLS, XLSX, PNG, JPG, GIF, CSV (Max 10 MB)
+          <div class="sv-dropzone">
+            {{ upload_form.file(class="form-control" + (" is-invalid" if upload_form.file.errors else ""),
+               accept=".pdf,.txt,.doc,.docx,.xls,.xlsx,.png,.jpg,.jpeg,.gif,.csv") }}
+            <div class="form-text small text-muted mb-0">
+              PDF, TXT, DOC, DOCX, XLS, XLSX, PNG, JPG, GIF, CSV (Max 10 MB)
+            </div>
           </div>
           {% for e in upload_form.file.errors %}
             <div class="invalid-feedback d-block">{{ e }}</div>
@@ -121,15 +130,15 @@
           <td class="text-muted small">{{ doc.description[:50] ~ '…' if doc.description and doc.description|length > 50 else doc.description }}</td>
           <td class="text-end">
             <a href="{{ url_for('user.view', doc_uuid=doc.uuid) }}"
-               class="btn btn-sm btn-outline-primary me-1" title="View" target="_blank">
+               class="btn btn-sm btn-outline-primary sv-action-btn me-1" title="View" data-tooltip="View" target="_blank">
               <i class="bi bi-eye"></i>
             </a>
             <a href="{{ url_for('user.download', doc_uuid=doc.uuid) }}"
-               class="btn btn-sm btn-outline-success me-1" title="Download">
+               class="btn btn-sm btn-outline-success sv-action-btn me-1" title="Download" data-tooltip="Download">
               <i class="bi bi-download"></i>
             </a>
-            <button type="button" class="btn btn-sm btn-outline-danger"
-                    title="Delete"
+            <button type="button" class="btn btn-sm btn-outline-danger sv-action-btn"
+                    title="Delete" data-tooltip="Delete"
                     data-bs-toggle="modal"
                     data-bs-target="#deleteModal"
                     data-doc-uuid="{{ doc.uuid }}"
@@ -144,8 +153,10 @@
   </div>
 </div>
 {% else %}
-<div class="text-center py-5 text-muted">
-  <i class="bi bi-folder2 fs-1 d-block mb-3"></i>
+<div class="text-center sv-empty-state text-muted">
+  <div class="sv-empty-icon">
+    <i class="bi bi-folder2"></i>
+  </div>
   <p class="lead">No documents yet.</p>
   <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#uploadModal">
     <i class="bi bi-cloud-upload me-2"></i>Upload Your First Document
@@ -167,13 +178,15 @@
         <div class="modal-body">
           <div class="mb-3">
             {{ upload_form.file.label(class="form-label fw-semibold") }}
-            {{ upload_form.file(class="form-control" + (" is-invalid" if upload_form.file.errors else ""),
-               accept=".pdf,.txt,.doc,.docx,.xls,.xlsx,.png,.jpg,.jpeg,.gif,.csv") }}
-            <div class="form-text">
-              Allowed: PDF, TXT, DOC, DOCX, XLS, XLSX, PNG, JPG, GIF, CSV — Max 10 MB
+            <div class="sv-dropzone">
+              {{ upload_form.file(class="form-control" + (" is-invalid" if upload_form.file.errors else ""),
+                 accept=".pdf,.txt,.doc,.docx,.xls,.xlsx,.png,.jpg,.jpeg,.gif,.csv") }}
+              <div class="form-text mb-0">
+                Allowed: PDF, TXT, DOC, DOCX, XLS, XLSX, PNG, JPG, GIF, CSV — Max 10 MB
+              </div>
             </div>
             {% for e in upload_form.file.errors %}
-              <div class="invalid-feedback">{{ e }}</div>
+              <div class="invalid-feedback d-block">{{ e }}</div>
             {% endfor %}
           </div>
           <div class="mb-3">

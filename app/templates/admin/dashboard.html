@@ -16,10 +16,12 @@
 <!-- Stats Cards -->
 <div class="row g-4 mb-4">
   <div class="col-sm-6 col-lg-3">
-    <div class="card bg-primary text-white shadow">
+    <div class="card sv-stat-card sv-hud-card bg-primary text-white shadow">
+      <span class="sv-hud-brackets" aria-hidden="true"></span>
+      <i class="bi bi-people sv-stat-watermark" aria-hidden="true"></i>
       <div class="card-body">
         <div class="d-flex justify-content-between">
-          <div><div class="fs-2 fw-bold">{{ total_users }}</div><div class="small text-muted">Total Users</div></div>
+          <div><div class="fs-2 fw-bold sv-stat-value">{{ total_users }}</div><div class="small text-muted">Total Users</div></div>
           <i class="bi bi-people fs-1 opacity-50"></i>
         </div>
       </div>
@@ -29,10 +31,12 @@
     </div>
   </div>
   <div class="col-sm-6 col-lg-3">
-    <div class="card bg-success text-white shadow">
+    <div class="card sv-stat-card sv-hud-card bg-success text-white shadow">
+      <span class="sv-hud-brackets" aria-hidden="true"></span>
+      <i class="bi bi-files sv-stat-watermark" aria-hidden="true"></i>
       <div class="card-body">
         <div class="d-flex justify-content-between">
-          <div><div class="fs-2 fw-bold">{{ total_docs }}</div><div class="small text-muted">Total Documents</div></div>
+          <div><div class="fs-2 fw-bold sv-stat-value">{{ total_docs }}</div><div class="small text-muted">Total Documents</div></div>
           <i class="bi bi-files fs-1 opacity-50"></i>
         </div>
       </div>
@@ -42,10 +46,12 @@
     </div>
   </div>
   <div class="col-sm-6 col-lg-3">
-    <div class="card bg-warning text-white shadow">
+    <div class="card sv-stat-card sv-hud-card bg-warning text-white shadow">
+      <span class="sv-hud-brackets" aria-hidden="true"></span>
+      <i class="bi bi-journal-text sv-stat-watermark" aria-hidden="true"></i>
       <div class="card-body">
         <div class="d-flex justify-content-between">
-          <div><div class="fs-2 fw-bold">{{ recent_logs|length }}</div><div class="small text-muted">Recent Events</div></div>
+          <div><div class="fs-2 fw-bold sv-stat-value">{{ recent_logs|length }}</div><div class="small text-muted">Recent Events</div></div>
           <i class="bi bi-journal-text fs-1 opacity-50"></i>
         </div>
       </div>
@@ -55,7 +61,9 @@
     </div>
   </div>
   <div class="col-sm-6 col-lg-3">
-    <div class="card bg-info text-white shadow">
+    <div class="card sv-stat-card sv-hud-card bg-info text-white shadow">
+      <span class="sv-hud-brackets" aria-hidden="true"></span>
+      <i class="bi bi-shield-check sv-stat-watermark" aria-hidden="true"></i>
       <div class="card-body">
         <div class="d-flex justify-content-between">
           <div>

@@ -22,54 +22,80 @@
   <!-- Bootstrap Icons (Allowed via jsdelivr in CSP) -->
   <link rel="stylesheet"
         href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-  <!-- Custom CSS -->
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+  <!-- Modular Design System CSS -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/tokens.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/background.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/components.css') }}">
   {% block extra_css %}{% endblock %}
 </head>
 <body>
 
+<!-- ── Global Animated Blueprint Background ──────────────────────────────── -->
+<div class="sv-bg-layer" aria-hidden="true">
+  <div class="sv-bg-orb sv-bg-orb--1"></div>
+  <div class="sv-bg-orb sv-bg-orb--2"></div>
+  <div class="sv-bg-orb sv-bg-orb--3"></div>
+  <div class="sv-bg-grid"></div>
+  <div class="sv-bg-pulses">
+    <div class="sv-pulse-h sv-pulse-h--1"></div>
+    <div class="sv-pulse-h sv-pulse-h--2"></div>
+    <div class="sv-pulse-h sv-pulse-h--3"></div>
+    <div class="sv-pulse-h sv-pulse-h--4"></div>
+    <div class="sv-pulse-v sv-pulse-v--1"></div>
+    <div class="sv-pulse-v sv-pulse-v--2"></div>
+    <div class="sv-pulse-v sv-pulse-v--3"></div>
+    <div class="sv-pulse-v sv-pulse-v--4"></div>
+    <div class="sv-bg-node sv-bg-node--1"></div>
+    <div class="sv-bg-node sv-bg-node--2"></div>
+    <div class="sv-bg-node sv-bg-node--3"></div>
+    <div class="sv-bg-node sv-bg-node--4"></div>
+    <div class="sv-bg-node sv-bg-node--5"></div>
+  </div>
+  <div class="sv-bg-scanline"></div>
+</div>
+
 <!-- ── Navigation ─────────────────────────────────────────────────────────── -->
-<nav class="navbar navbar-expand-lg navbar-dark shadow-sm">
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top">
   <div class="container">
     <a class="navbar-brand fw-bold" href="{{ url_for('main.index') }}">
       <i class="bi bi-shield-lock-fill text-primary me-2"></i>SecureVault
     </a>
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
-            data-bs-target="#navbarMain">
+            data-bs-target="#navbarMain" aria-controls="navbarMain" aria-expanded="false" aria-label="Toggle navigation">
       <span class="navbar-toggler-icon"></span>
     </button>
     <div class="collapse navbar-collapse" id="navbarMain">
-      <ul class="navbar-nav ms-auto align-items-lg-center">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
         {% if current_user.is_authenticated %}
           <li class="nav-item">
-            <a class="nav-link" href="{{ url_for('user.dashboard') }}">
+            <a class="nav-link {{ 'active' if request.endpoint == 'user.dashboard' }}" href="{{ url_for('user.dashboard') }}">
               <i class="bi bi-folder2-open me-1"></i>My Documents
             </a>
           </li>
           {% if current_user.is_admin %}
             <li class="nav-item">
-              <a class="nav-link" href="{{ url_for('admin.dashboard') }}">
+              <a class="nav-link {{ 'active' if request.endpoint == 'admin.dashboard' }}" href="{{ url_for('admin.dashboard') }}">
                 <i class="bi bi-speedometer2 me-1"></i>Admin Dashboard
               </a>
             </li>
             <li class="nav-item">
-              <a class="nav-link" href="{{ url_for('admin.users') }}">
+              <a class="nav-link {{ 'active' if request.endpoint == 'admin.users' }}" href="{{ url_for('admin.users') }}">
                 <i class="bi bi-people me-1"></i>Users
               </a>
             </li>
             <li class="nav-item">
-              <a class="nav-link" href="{{ url_for('admin.documents') }}">
+              <a class="nav-link {{ 'active' if request.endpoint == 'admin.documents' }}" href="{{ url_for('admin.documents') }}">
                 <i class="bi bi-files me-1"></i>All Documents
               </a>
             </li>
             <li class="nav-item">
-              <a class="nav-link" href="{{ url_for('admin.audit_logs') }}">
+              <a class="nav-link {{ 'active' if request.endpoint == 'admin.audit_logs' }}" href="{{ url_for('admin.audit_logs') }}">
                 <i class="bi bi-journal-text me-1"></i>Audit Logs
               </a>
             </li>
           {% endif %}
           <li class="nav-item">
-            <a class="nav-link" href="{{ url_for('auth.change_password') }}">
+            <a class="nav-link {{ 'active' if request.endpoint == 'auth.change_password' }}" href="{{ url_for('auth.change_password') }}">
               <i class="bi bi-key me-1"></i>Change Password
             </a>
           </li>
@@ -91,7 +117,7 @@
           </li>
         {% else %}
           <li class="nav-item">
-            <a class="nav-link" href="{{ url_for('auth.login') }}">
+            <a class="nav-link {{ 'active' if request.endpoint == 'auth.login' }}" href="{{ url_for('auth.login') }}">
               <i class="bi bi-box-arrow-in-right me-1"></i>Sign In
             </a>
           </li>
@@ -107,14 +133,14 @@
 </nav>
 
 <!-- ── Flash Messages ──────────────────────────────────────────────────────── -->
-<div class="container mt-3">
+<div class="container mt-3 sv-flash-region">
   {% with messages = get_flashed_messages(with_categories=true) %}
     {% if messages %}
       {% for category, message in messages %}
         <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
           <i class="bi bi-{% if category == 'success' %}check-circle{% elif category == 'danger' %}exclamation-triangle{% elif category == 'warning' %}exclamation-circle{% else %}info-circle{% endif %} me-2"></i>
           {{ message }}
-          <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
         </div>
       {% endfor %}
     {% endif %}

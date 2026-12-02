@@ -1,0 +1,306 @@
+/* ==========================================================================
+   SecureVault – Global Animated Blueprint Background & Motion Keyframes
+   ========================================================================== */
+
+/* ── Global Background Container ─────────────────────────────────────────── */
+.sv-bg-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+  background-color: var(--mn-navy-deep);
+  background-image: var(--sv-gradient-canvas);
+}
+
+/* ── 1. Blurred Gradient Orbs (#22396F) ──────────────────────────────────── */
+.sv-bg-orb {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(34, 57, 111, 0.55) 0%, rgba(34, 57, 111, 0) 70%);
+  filter: blur(72px);
+  will-change: transform, opacity;
+  opacity: 0.65;
+}
+
+.sv-bg-orb--1 {
+  width: 560px;
+  height: 560px;
+  top: -120px;
+  left: -100px;
+  animation: orbDriftA var(--sv-bg-orb-duration) var(--mn-ease-in-out) infinite alternate;
+}
+
+.sv-bg-orb--2 {
+  width: 620px;
+  height: 620px;
+  bottom: -160px;
+  right: -120px;
+  opacity: 0.5;
+  animation: orbDriftB calc(var(--sv-bg-orb-duration) * 1.2) var(--mn-ease-in-out) infinite alternate;
+}
+
+.sv-bg-orb--3 {
+  width: 440px;
+  height: 440px;
+  top: 40%;
+  left: 52%;
+  opacity: 0.38;
+  animation: orbDriftC calc(var(--sv-bg-orb-duration) * 0.9) var(--mn-ease-in-out) infinite alternate;
+}
+
+@keyframes orbDriftA {
+  0%   { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(80px, 60px, 0) scale(1.08); }
+}
+
+@keyframes orbDriftB {
+  0%   { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(-90px, -70px, 0) scale(1.1); }
+}
+
+@keyframes orbDriftC {
+  0%   { transform: translate3d(-50%, -50%, 0) scale(0.95); }
+  100% { transform: translate3d(calc(-50% + 50px), calc(-50% - 45px), 0) scale(1.06); }
+}
+
+/* ── 2. Blueprint Grid with Radial Edge Fade ─────────────────────────────── */
+.sv-bg-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(34, 57, 111, var(--sv-bg-grid-opacity)) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(34, 57, 111, var(--sv-bg-grid-opacity)) 1px, transparent 1px);
+  background-size: var(--sv-bg-grid-size) var(--sv-bg-grid-size);
+  -webkit-mask-image: radial-gradient(ellipse 88% 82% at 50% 44%, #000000 35%, transparent 100%);
+  mask-image: radial-gradient(ellipse 88% 82% at 50% 44%, #000000 35%, transparent 100%);
+}
+
+/* ── 3. Slow Scanning Line (Every 10s) ───────────────────────────────────── */
+.sv-bg-scanline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 120px;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(34, 57, 111, 0.08) 60%,
+    rgba(252, 241, 208, 0.11) 98%,
+    rgba(252, 241, 208, 0.18) 100%
+  );
+  border-bottom: 1px solid rgba(252, 241, 208, 0.14);
+  opacity: 0.7;
+  will-change: transform;
+  animation: scanSweep var(--sv-bg-scan-duration) linear infinite;
+}
+
+@keyframes scanSweep {
+  0%   { transform: translate3d(0, -140px, 0); opacity: 0; }
+  10%  { opacity: 0.7; }
+  90%  { opacity: 0.7; }
+  100% { transform: translate3d(0, 105vh, 0); opacity: 0; }
+}
+
+/* ── 4. Data Pulse Streaks Along Grid Lines (8 concurrent pulses) ────────── */
+.sv-bg-pulses {
+  position: absolute;
+  inset: 0;
+  -webkit-mask-image: radial-gradient(ellipse 88% 82% at 50% 44%, #000000 35%, transparent 100%);
+  mask-image: radial-gradient(ellipse 88% 82% at 50% 44%, #000000 35%, transparent 100%);
+}
+
+.sv-pulse-h {
+  position: absolute;
+  left: 0;
+  width: 140px;
+  height: 1.5px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent 0%, var(--sv-bg-pulse-blue) 55%, var(--sv-bg-pulse-color) 100%);
+  box-shadow: 0 0 8px rgba(252, 241, 208, 0.35);
+  will-change: transform, opacity;
+  opacity: 0;
+}
+
+.sv-pulse-v {
+  position: absolute;
+  top: 0;
+  width: 1.5px;
+  height: 130px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, transparent 0%, var(--sv-bg-pulse-blue) 55%, var(--sv-bg-pulse-color) 100%);
+  box-shadow: 0 0 8px rgba(252, 241, 208, 0.35);
+  will-change: transform, opacity;
+  opacity: 0;
+}
+
+/* Aligned exactly to multiples of 56px grid */
+.sv-pulse-h--1 { top: calc(var(--sv-bg-grid-size) * 2);  animation: pulseRight 7.5s linear 0.5s infinite; }
+.sv-pulse-h--2 { top: calc(var(--sv-bg-grid-size) * 5);  animation: pulseRight 9.2s linear 3.1s infinite; }
+.sv-pulse-h--3 { top: calc(var(--sv-bg-grid-size) * 9);  animation: pulseRight 6.8s linear 1.8s infinite; }
+.sv-pulse-h--4 { top: calc(var(--sv-bg-grid-size) * 12); animation: pulseRight 10.4s linear 4.7s infinite; }
+
+.sv-pulse-v--1 { left: calc(var(--sv-bg-grid-size) * 4);  animation: pulseDown 8.4s linear 1.2s infinite; }
+.sv-pulse-v--2 { left: calc(var(--sv-bg-grid-size) * 10); animation: pulseDown 10.0s linear 4.0s infinite; }
+.sv-pulse-v--3 { left: calc(var(--sv-bg-grid-size) * 17); animation: pulseDown 7.2s linear 2.3s infinite; }
+.sv-pulse-v--4 { left: calc(var(--sv-bg-grid-size) * 23); animation: pulseDown 9.6s linear 5.5s infinite; }
+
+@keyframes pulseRight {
+  0%   { transform: translate3d(-160px, 0, 0); opacity: 0; }
+  8%   { opacity: 0.78; }
+  85%  { opacity: 0.78; }
+  100% { transform: translate3d(105vw, 0, 0); opacity: 0; }
+}
+
+@keyframes pulseDown {
+  0%   { transform: translate3d(0, -150px, 0); opacity: 0; }
+  8%   { opacity: 0.72; }
+  85%  { opacity: 0.72; }
+  100% { transform: translate3d(0, 105vh, 0); opacity: 0; }
+}
+
+/* ── 5. Pulsing Grid Intersection Nodes ──────────────────────────────────── */
+.sv-bg-node {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  margin-left: -2px;
+  margin-top: -2px;
+  border-radius: 50%;
+  background-color: var(--mn-cream);
+  box-shadow: 0 0 8px rgba(252, 241, 208, 0.6);
+  opacity: 0.12;
+  will-change: transform, opacity;
+}
+
+.sv-bg-node--1 { left: calc(var(--sv-bg-grid-size) * 4);  top: calc(var(--sv-bg-grid-size) * 2);  animation: nodePulse 5.2s ease-in-out 0.4s infinite; }
+.sv-bg-node--2 { left: calc(var(--sv-bg-grid-size) * 10); top: calc(var(--sv-bg-grid-size) * 5);  animation: nodePulse 6.4s ease-in-out 2.1s infinite; }
+.sv-bg-node--3 { left: calc(var(--sv-bg-grid-size) * 17); top: calc(var(--sv-bg-grid-size) * 9);  animation: nodePulse 5.8s ease-in-out 1.1s infinite; }
+.sv-bg-node--4 { left: calc(var(--sv-bg-grid-size) * 23); top: calc(var(--sv-bg-grid-size) * 5);  animation: nodePulse 7.0s ease-in-out 3.4s infinite; }
+.sv-bg-node--5 { left: calc(var(--sv-bg-grid-size) * 10); top: calc(var(--sv-bg-grid-size) * 12); animation: nodePulse 6.0s ease-in-out 4.2s infinite; }
+
+@keyframes nodePulse {
+  0%, 100% { transform: scale(0.85); opacity: 0.10; }
+  50%      { transform: scale(1.35); opacity: 0.55; }
+}
+
+/* ── Pause All Animations When Tab Is Hidden ─────────────────────────────── */
+body.sv-anim-paused .sv-bg-layer * {
+  animation-play-state: paused !important;
+}
+
+/* ── Global Content Entrance & Motion Keyframes ──────────────────────────── */
+@keyframes pageLoadFadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes cardStagger {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroFloat {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50%      { transform: translate3d(0, -6px, 0); }
+}
+
+@keyframes statusPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%      { opacity: 0.72; transform: scale(1.08); }
+}
+
+@keyframes emptyPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(252, 241, 208, 0.22), 0 0 22px rgba(34, 57, 111, 0.45); }
+  50%      { box-shadow: 0 0 0 10px rgba(252, 241, 208, 0), 0 0 28px rgba(252, 241, 208, 0.25); }
+}
+
+main.container {
+  animation: pageLoadFadeIn var(--mn-duration-slow) var(--mn-ease-out) both;
+}
+
+/* Staggered card entrance */
+.row > div:nth-child(1) .card,
+.row > div:nth-child(1) .feature-card { animation: cardStagger 0.38s var(--mn-ease-out) 0.05s both; }
+.row > div:nth-child(2) .card,
+.row > div:nth-child(2) .feature-card { animation: cardStagger 0.38s var(--mn-ease-out) 0.11s both; }
+.row > div:nth-child(3) .card,
+.row > div:nth-child(3) .feature-card { animation: cardStagger 0.38s var(--mn-ease-out) 0.17s both; }
+.row > div:nth-child(4) .card,
+.row > div:nth-child(4) .feature-card { animation: cardStagger 0.38s var(--mn-ease-out) 0.23s both; }
+.row > div:nth-child(5) .card,
+.row > div:nth-child(5) .feature-card { animation: cardStagger 0.38s var(--mn-ease-out) 0.29s both; }
+.row > div:nth-child(6) .card,
+.row > div:nth-child(6) .feature-card { animation: cardStagger 0.38s var(--mn-ease-out) 0.35s both; }
+
+/* Scroll reveal */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity var(--mn-duration-slow) var(--mn-ease-out),
+              transform var(--mn-duration-slow) var(--mn-ease-out);
+  will-change: opacity, transform;
+}
+
+.reveal-on-scroll.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── Accessibility: Reduced Motion ───────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  /* Show static blueprint grid only; hide moving streaks, scanline & orbs drift */
+  .sv-bg-orb,
+  .sv-bg-scanline,
+  .sv-bg-pulses,
+  .sv-bg-node {
+    animation: none !important;
+  }
+  .sv-bg-scanline,
+  .sv-bg-pulses {
+    display: none !important;
+  }
+
+  .sv-hero-shield,
+  .alert i,
+  .sv-empty-icon {
+    animation: none !important;
+  }
+
+  .btn:hover,
+  .card:hover,
+  .feature-card:hover {
+    transform: none !important;
+  }
+
+  .btn:hover::after {
+    display: none !important;
+  }
+
+  .reveal-on-scroll {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

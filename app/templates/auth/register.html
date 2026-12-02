@@ -1,9 +1,10 @@
 {% extends "base.html" %}
 {% block title %}Register{% endblock %}
 {% block content %}
-<div class="row justify-content-center">
+<div class="row justify-content-center py-4">
   <div class="col-md-6 col-lg-5">
-    <div class="card shadow">
+    <div class="card sv-hud-card shadow">
+      <span class="sv-hud-brackets" aria-hidden="true"></span>
       <div class="card-body p-4">
         <h3 class="card-title text-center mb-4">
           <i class="bi bi-person-plus-fill text-primary me-2"></i>Create Account
@@ -37,9 +38,10 @@
               {{ form.password(class="form-control" + (" is-invalid" if form.password.errors else ""),
                  id="password", placeholder="Min. 12 characters",
                  autocomplete="new-password") }}
-              <button class="btn btn-outline-secondary" type="button"
-                      onclick="togglePw('password')" aria-label="Toggle password visibility">
-                <i class="bi bi-eye" id="password-icon"></i>
+              <button class="btn btn-outline-secondary sv-pw-toggle" type="button"
+                      data-pw-target="password"
+                      aria-label="Show password" aria-pressed="false">
+                <i class="bi bi-eye" aria-hidden="true"></i>
               </button>
               {% for e in form.password.errors %}
                 <div class="invalid-feedback">{{ e }}</div>
@@ -58,9 +60,10 @@
               {{ form.confirm_password(class="form-control" + (" is-invalid" if form.confirm_password.errors else ""),
                  id="confirm_password", placeholder="Repeat password",
                  autocomplete="new-password") }}
-              <button class="btn btn-outline-secondary" type="button"
-                      onclick="togglePw('confirm_password')" aria-label="Toggle confirm password visibility">
-                <i class="bi bi-eye" id="confirm_password-icon"></i>
+              <button class="btn btn-outline-secondary sv-pw-toggle" type="button"
+                      data-pw-target="confirm_password"
+                      aria-label="Show password" aria-pressed="false">
+                <i class="bi bi-eye" aria-hidden="true"></i>
               </button>
               {% for e in form.confirm_password.errors %}
                 <div class="invalid-feedback">{{ e }}</div>
@@ -83,12 +86,6 @@
 {% endblock %}
 {% block extra_js %}
 <script>
-  function togglePw(id) {
-    const f = document.getElementById(id);
-    const icon = document.getElementById(id + '-icon');
-    if (f.type === 'password') { f.type = 'text'; icon.classList.replace('bi-eye','bi-eye-slash'); }
-    else { f.type = 'password'; icon.classList.replace('bi-eye-slash','bi-eye'); }
-  }
   // Simple strength meter
   document.getElementById('password').addEventListener('input', function() {
     const v = this.value, bar = document.getElementById('pw-strength');

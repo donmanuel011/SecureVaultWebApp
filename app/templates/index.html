@@ -4,7 +4,7 @@
 <div class="row align-items-center min-vh-75 py-5">
   <div class="col-lg-6">
     <h1 class="display-4 fw-bold mb-3">
-      <i class="bi bi-shield-lock-fill text-primary me-3"></i>SecureVault
+      <i class="bi bi-shield-lock-fill text-primary me-3 sv-hero-shield"></i>SecureVault
     </h1>
     <p class="lead text-muted mb-4">
       A secure, role-based document management system designed with
@@ -32,7 +32,8 @@
       ] %}
       {% for icon, color, title, desc in features %}
       <div class="col-6">
-        <div class="feature-card">
+        <div class="feature-card sv-hud-card">
+          <span class="sv-hud-brackets" aria-hidden="true"></span>
           <div class="feature-icon-wrapper text-{{ color }}">
             <i class="bi bi-{{ icon }}"></i>
           </div>

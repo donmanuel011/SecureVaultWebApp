@@ -9,7 +9,8 @@
 </div>
 
 <!-- Quick Upload Card for Admin -->
-<div class="card shadow-sm mb-4 border-0 border-top border-4 border-primary">
+<div class="card sv-hud-card shadow-sm mb-4 border-0 border-top border-4 border-primary">
+  <span class="sv-hud-brackets" aria-hidden="true"></span>
   <div class="card-body p-4">
     <h5 class="card-title fw-bold text-primary mb-3">
       <i class="bi bi-cloud-arrow-up-fill me-2"></i>Quick Upload Document
@@ -19,10 +20,12 @@
       <div class="row g-3 align-items-start">
         <div class="col-lg-5">
           {{ upload_form.file.label(class="form-label fw-semibold") }}
-          {{ upload_form.file(class="form-control" + (" is-invalid" if upload_form.file.errors else ""),
-             accept=".pdf,.txt,.doc,.docx,.xls,.xlsx,.png,.jpg,.jpeg,.gif,.csv") }}
-          <div class="form-text small text-muted">
-            Allowed: PDF, TXT, DOC, DOCX, XLS, XLSX, PNG, JPG, GIF, CSV (Max 10 MB)
+          <div class="sv-dropzone">
+            {{ upload_form.file(class="form-control" + (" is-invalid" if upload_form.file.errors else ""),
+               accept=".pdf,.txt,.doc,.docx,.xls,.xlsx,.png,.jpg,.jpeg,.gif,.csv") }}
+            <div class="form-text small text-muted mb-0">
+              Allowed: PDF, TXT, DOC, DOCX, XLS, XLSX, PNG, JPG, GIF, CSV (Max 10 MB)
+            </div>
           </div>
           {% for e in upload_form.file.errors %}
             <div class="invalid-feedback d-block">{{ e }}</div>
@@ -69,14 +72,15 @@
           <td class="small">{{ doc.uploaded_at.strftime('%d %b %Y %H:%M') }}</td>
           <td class="text-end">
             <a href="{{ url_for('admin.download_document', doc_uuid=doc.uuid) }}"
-               class="btn btn-sm btn-outline-success me-1" title="Download">
+               class="btn btn-sm btn-outline-success sv-action-btn me-1" title="Download" data-tooltip="Download">
               <i class="bi bi-download"></i>
             </a>
-            <button type="button" class="btn btn-sm btn-outline-danger"
+            <button type="button" class="btn btn-sm btn-outline-danger sv-action-btn"
                     data-bs-toggle="modal" data-bs-target="#delDocModal"
                     data-doc-uuid="{{ doc.uuid }}"
                     data-doc-name="{{ doc.original_name }}"
-                    title="Delete">
+                    title="Delete"
+                    data-tooltip="Delete">
               <i class="bi bi-trash3"></i>
             </button>
           </td>
