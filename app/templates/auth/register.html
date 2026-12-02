@@ -38,7 +38,7 @@
                  id="password", placeholder="Min. 12 characters",
                  autocomplete="new-password") }}
               <button class="btn btn-outline-secondary" type="button"
-                      onclick="togglePw('password')">
+                      onclick="togglePw('password')" aria-label="Toggle password visibility">
                 <i class="bi bi-eye" id="password-icon"></i>
               </button>
               {% for e in form.password.errors %}
@@ -59,7 +59,7 @@
                  id="confirm_password", placeholder="Repeat password",
                  autocomplete="new-password") }}
               <button class="btn btn-outline-secondary" type="button"
-                      onclick="togglePw('confirm_password')">
+                      onclick="togglePw('confirm_password')" aria-label="Toggle confirm password visibility">
                 <i class="bi bi-eye" id="confirm_password-icon"></i>
               </button>
               {% for e in form.confirm_password.errors %}
@@ -72,7 +72,7 @@
         </form>
 
         <hr>
-        <p class="text-center mb-0 small">
+        <p class="text-center mb-0 small text-muted">
           Already have an account?
           <a href="{{ url_for('auth.login') }}">Sign in</a>
         </p>

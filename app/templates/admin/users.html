@@ -6,7 +6,7 @@
 <div class="card shadow-sm">
   <div class="table-responsive">
     <table class="table table-hover align-middle mb-0">
-      <thead class="table-dark">
+      <thead>
         <tr>
           <th>#</th>
           <th>Username</th>
@@ -21,9 +21,9 @@
       <tbody>
         {% for user in users %}
         <tr class="{{ 'table-danger' if not user.is_active }}">
-          <td>{{ user.id }}</td>
+          <td class="text-muted small">{{ user.id }}</td>
           <td class="fw-semibold">{{ user.username }}</td>
-          <td>{{ user.email }}</td>
+          <td class="text-muted small">{{ user.email }}</td>
           <td>
             <span class="badge {{ 'bg-danger' if user.is_admin else 'bg-primary' }}">
               {{ user.role.value }}

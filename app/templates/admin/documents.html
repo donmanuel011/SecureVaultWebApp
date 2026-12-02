@@ -2,16 +2,16 @@
 {% block title %}All Documents{% endblock %}
 {% block content %}
 <div class="d-flex justify-content-between align-items-center mb-4">
-  <h2 class="mb-0"><i class="bi bi-files text-success me-2"></i>All Documents</h2>
+  <h2 class="mb-0"><i class="bi bi-files text-primary me-2"></i>All Documents</h2>
   <a href="{{ url_for('user.dashboard') }}" class="btn btn-primary">
     <i class="bi bi-cloud-upload me-2"></i>Upload to My Documents
   </a>
 </div>
 
 <!-- Quick Upload Card for Admin -->
-<div class="card shadow-sm mb-4 border-0 border-top border-4 border-success">
+<div class="card shadow-sm mb-4 border-0 border-top border-4 border-primary">
   <div class="card-body p-4">
-    <h5 class="card-title fw-bold text-success mb-3">
+    <h5 class="card-title fw-bold text-primary mb-3">
       <i class="bi bi-cloud-arrow-up-fill me-2"></i>Quick Upload Document
     </h5>
     <form method="POST" action="{{ url_for('user.upload') }}" enctype="multipart/form-data">
@@ -36,7 +36,7 @@
         </div>
         <div class="col-lg-2 d-flex flex-column justify-content-end">
           <label class="form-label d-none d-lg-block">&nbsp;</label>
-          {{ upload_form.submit(class="btn btn-success w-100 fw-semibold") }}
+          {{ upload_form.submit(class="btn btn-primary w-100 fw-semibold") }}
         </div>
       </div>
     </form>
@@ -46,7 +46,7 @@
 <div class="card shadow-sm">
   <div class="table-responsive">
     <table class="table table-hover align-middle mb-0">
-      <thead class="table-dark">
+      <thead>
         <tr>
           <th>File Name</th>
           <th>Owner</th>
@@ -59,20 +59,24 @@
       <tbody>
         {% for doc in documents %}
         <tr>
-          <td>{{ doc.original_name }}</td>
+          <td>
+            <i class="bi bi-file-earmark me-2 text-secondary"></i>
+            {{ doc.original_name }}
+          </td>
           <td>{{ doc.owner.username }}</td>
           <td><span class="badge bg-secondary">{{ doc.mime_type.split('/')[-1].upper() }}</span></td>
-          <td>{{ doc.size_human }}</td>
-          <td>{{ doc.uploaded_at.strftime('%d %b %Y %H:%M') }}</td>
+          <td class="small">{{ doc.size_human }}</td>
+          <td class="small">{{ doc.uploaded_at.strftime('%d %b %Y %H:%M') }}</td>
           <td class="text-end">
             <a href="{{ url_for('admin.download_document', doc_uuid=doc.uuid) }}"
-               class="btn btn-sm btn-outline-success me-1">
+               class="btn btn-sm btn-outline-success me-1" title="Download">
               <i class="bi bi-download"></i>
             </a>
             <button type="button" class="btn btn-sm btn-outline-danger"
                     data-bs-toggle="modal" data-bs-target="#delDocModal"
                     data-doc-uuid="{{ doc.uuid }}"
-                    data-doc-name="{{ doc.original_name }}">
+                    data-doc-name="{{ doc.original_name }}"
+                    title="Delete">
               <i class="bi bi-trash3"></i>
             </button>
           </td>

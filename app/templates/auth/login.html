@@ -26,7 +26,7 @@
               {{ form.password(class="form-control" + (" is-invalid" if form.password.errors else ""),
                  id="login-pw", autocomplete="current-password") }}
               <button class="btn btn-outline-secondary" type="button"
-                      onclick="togglePw()">
+                      onclick="togglePw()" aria-label="Toggle password visibility">
                 <i class="bi bi-eye" id="pw-icon"></i>
               </button>
               {% for e in form.password.errors %}
@@ -43,7 +43,7 @@
           {{ form.submit(class="btn btn-primary w-100") }}
         </form>
         <hr>
-        <p class="text-center mb-0 small">
+        <p class="text-center mb-0 small text-muted">
           No account yet?
           <a href="{{ url_for('auth.register') }}">Register here</a>
         </p>
